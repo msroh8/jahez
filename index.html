@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة تحقق جاهزية مبنى ثانوية دار التوحيد</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Custom styles for the angled header */
+        .header-angled {
+            position: relative;
+            background-color: #16a085; /* Teal color */
+            color: white;
+            padding: 4rem 0;
+        }
+        .header-angled::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: white;
+            clip-path: polygon(100% 0, 0 100%, 100% 100%);
+        }
+        /* Style for checked items */
+        .task-item input:checked + label {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+        /* Custom file input button */
+        .custom-file-upload {
+            border: 2px solid #16a085;
+            display: inline-block;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            background-color: #16a085;
+            color: white;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .custom-file-upload:hover {
+            background-color: #1abc9c;
+        }
+        input[type="file"] {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header Section -->
+    <header class="header-angled">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl font-bold">ثانوية دار التوحيد</h1>
+            <p class="text-xl mt-2">قائمة التحقق من جاهزية المبنى المدرسي</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8 -mt-16">
+        <div class="bg-white p-8 rounded-2xl shadow-lg relative z-10">
+            
+            <!-- User Input Section -->
+            <div class="mb-8">
+                <label for="userName" class="block text-lg font-bold text-gray-800 mb-2">اسم مُعد التقرير:</label>
+                <input type="text" id="userName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition" placeholder="الرجاء إدخال اسمك هنا">
+            </div>
+
+            <!-- Checklist Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                    <h2 class="text-2xl font-bold text-gray-800 border-r-4 border-teal-500 pr-4 mb-4">قائمة التحقق اليومية</h2>
+                </div>
+                
+                <!-- Checklist Items -->
+                <div class="task-item flex items-center bg-gray-100 p-4 rounded-lg">
+                    <input type="checkbox" id="classrooms" class="h-6 w-6 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                    <label for="classrooms" class="mr-3 text-lg text-gray-700 select-none">الفصول الدراسية</label>
+                </div>
+                <div class="task-item flex items-center bg-gray-100 p-4 rounded-lg">
+                    <input type="checkbox" id="labs" class="h-6 w-6 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                    <label for="labs" class="mr-3 text-lg text-gray-700 select-none">المعامل</label>
+                </div>
+                <div class="task-item flex items-center bg-gray-100 p-4 rounded-lg">
+                    <input type="checkbox" id="laboratories" class="h-6 w-6 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                    <label for="laboratories" class="mr-3 text-lg text-gray-700 select-none">المختبرات</label>
+                </div>
+                <div class="task-item flex items-center bg-gray-100 p-4 rounded-lg">
+                    <input type="checkbox" id="yards" class="h-6 w-6 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                    <label for="yards" class="mr-3 text-lg text-gray-700 select-none">الساحات</label>
+                </div>
+                <div class="task-item flex items-center bg-gray-100 p-4 rounded-lg">
+                    <input type="checkbox" id="canteen" class="h-6 w-6 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                    <label for="canteen" class="mr-3 text-lg text-gray-700 select-none">المقصف</label>
+                </div>
+                <div class="task-item flex items-center bg-gray-100 p-4 rounded-lg">
+                    <input type="checkbox" id="theater" class="h-6 w-6 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                    <label for="theater" class="mr-3 text-lg text-gray-700 select-none">المسرح</label>
+                </div>
+                <div class="task-item flex items-center bg-gray-100 p-4 rounded-lg">
+                    <input type="checkbox" id="water" class="h-6 w-6 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                    <label for="water" class="mr-3 text-lg text-gray-700 select-none">توفر المياه</label>
+                </div>
+                 <div class="task-item flex items-center bg-gray-100 p-4 rounded-lg">
+                    <input type="checkbox" id="allSupervisors" class="h-6 w-6 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                    <label for="allSupervisors" class="mr-3 text-lg text-gray-700 select-none">جميع المشرفين والمناوبين</label>
+                </div>
+                <div class="task-item flex items-center bg-gray-100 p-4 rounded-lg">
+                    <input type="checkbox" id="canteen_ready" class="h-6 w-6 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                    <label for="canteen_ready" class="mr-3 text-lg text-gray-700 select-none">جاهزية المقصف</label>
+                </div>
+                <div class="task-item flex items-center bg-gray-100 p-4 rounded-lg">
+                    <input type="checkbox" id="wudu_areas" class="h-6 w-6 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                    <label for="wudu_areas" class="mr-3 text-lg text-gray-700 select-none">جاهزية المواضي</label>
+                </div>
+            </div>
+
+            <!-- Maintenance Ticket Section -->
+            <div class="mt-6 bg-gray-100 p-4 rounded-lg">
+                <div class="task-item flex items-center">
+                    <input type="checkbox" id="maintenanceTicket" class="h-6 w-6 rounded border-gray-300 text-teal-600 focus:ring-teal-500">
+                    <label for="maintenanceTicket" class="mr-3 text-lg text-gray-700 select-none">تم رفع تذكرة للصيانة والدعم الموحد</label>
+                </div>
+                <div id="maintenanceNotesContainer" class="mt-4 hidden">
+                    <label for="maintenanceNotes" class="block text-md font-medium text-gray-700 mb-2">تفاصيل التذكرة:</label>
+                    <textarea id="maintenanceNotes" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition" placeholder="اكتب رقم التذكرة أو ملاحظات الصيانة هنا..."></textarea>
+                </div>
+            </div>
+
+            <!-- Image Upload Section -->
+            <div class="mt-6 bg-gray-100 p-4 rounded-lg">
+                 <h3 class="text-lg font-bold text-gray-800 mb-3">إرفاق صور (اختياري - 3 كحد أقصى)</h3>
+                 <label for="imageUpload" class="custom-file-upload">
+                    اختر الصور
+                 </label>
+                 <input type="file" id="imageUpload" accept="image/*" multiple>
+                 <p id="uploadError" class="text-red-500 text-sm mt-2 hidden"></p>
+                 <div id="imagePreviewContainer" class="mt-4 grid grid-cols-3 gap-4">
+                    <!-- Image previews will be shown here -->
+                 </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="mt-10 text-center">
+                <button id="generateReportBtn" class="bg-teal-500 text-white font-bold py-3 px-12 rounded-lg hover:bg-teal-600 transition-all duration-300 transform hover:scale-105 shadow-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-opacity-50">
+                    إصدار التقرير
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const generateReportBtn = document.getElementById('generateReportBtn');
+        const userNameInput = document.getElementById('userName');
+        const maintenanceTicketCheckbox = document.getElementById('maintenanceTicket');
+        const maintenanceNotesContainer = document.getElementById('maintenanceNotesContainer');
+        const imageUpload = document.getElementById('imageUpload');
+        const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+        const uploadError = document.getElementById('uploadError');
+        let selectedFiles = [];
+
+        // Show/hide maintenance notes based on checkbox state
+        maintenanceTicketCheckbox.addEventListener('change', () => {
+            maintenanceNotesContainer.classList.toggle('hidden', !maintenanceTicketCheckbox.checked);
+        });
+
+        // Handle image selection and preview
+        imageUpload.addEventListener('change', (event) => {
+            uploadError.classList.add('hidden');
+            const files = Array.from(event.target.files);
+            
+            if (files.length > 3) {
+                uploadError.textContent = 'لا يمكن اختيار أكثر من 3 صور.';
+                uploadError.classList.remove('hidden');
+                imageUpload.value = ''; // Clear the selection
+                return;
+            }
+
+            selectedFiles = files;
+            imagePreviewContainer.innerHTML = ''; // Clear previous previews
+            
+            selectedFiles.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const imgElement = document.createElement('img');
+                    imgElement.src = e.target.result;
+                    imgElement.className = 'w-full h-auto object-cover rounded-lg border';
+                    imagePreviewContainer.appendChild(imgElement);
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        // Function to read a file as a Data URL using a Promise
+        const readFileAsDataURL = (file) => {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        };
+
+        // Function to generate the report in a new tab
+        generateReportBtn.addEventListener('click', async () => {
+            const userName = userNameInput.value.trim();
+            if (userName === '') {
+                userNameInput.classList.add('border-red-500', 'ring-red-500');
+                userNameInput.placeholder = 'الاسم مطلوب لإصدار التقرير!';
+                setTimeout(() => {
+                    userNameInput.classList.remove('border-red-500', 'ring-red-500');
+                    userNameInput.placeholder = 'الرجاء إدخال اسمك هنا';
+                }, 3000);
+                return;
+            }
+
+            // Get current date and format it in Arabic
+            const today = new Date();
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = today.toLocaleDateString('ar-SA', dateOptions);
+
+            // Get all checked items
+            const checklistItems = document.querySelectorAll('.task-item input[type="checkbox"]');
+            let checkedItemsHTML = '<ul class="list-disc list-inside mt-4 space-y-2 text-gray-700">';
+            let hasCheckedItems = false;
+            checklistItems.forEach(item => {
+                if (item.checked) {
+                    hasCheckedItems = true;
+                    const label = document.querySelector(`label[for="${item.id}"]`).textContent;
+                    checkedItemsHTML += `<li>${label}</li>`;
+                }
+            });
+            if (!hasCheckedItems) {
+                checkedItemsHTML += '<li>لم يتم تحديد أي بند.</li>';
+            }
+            checkedItemsHTML += '</ul>';
+
+            // Get maintenance notes if the ticket is checked
+            let maintenanceNotesHTML = '';
+            if (maintenanceTicketCheckbox.checked) {
+                const notes = document.getElementById('maintenanceNotes').value.trim();
+                if (notes) {
+                    maintenanceNotesHTML = `
+                        <div class="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                            <p class="font-bold text-yellow-800">ملاحظات الصيانة:</p>
+                            <p class="text-yellow-700 mt-1">${notes.replace(/\n/g, '<br>')}</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Process and embed images
+            let imagesHTML = '';
+            if (selectedFiles.length > 0) {
+                const imageDataUrls = await Promise.all(selectedFiles.map(readFileAsDataURL));
+                const imageElements = imageDataUrls.map(url => 
+                    `<img src="${url}" class="w-full h-auto object-contain rounded-lg border shadow-sm max-h-96" alt="مرفق">`
+                ).join('');
+                
+                imagesHTML = `
+                    <div class="border-t pt-6 mt-6">
+                        <h3 class="text-xl font-bold text-gray-800">المرفقات</h3>
+                        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${imageElements}
+                        </div>
+                    </div>
+                `;
+            }
+
+
+            // Construct the report HTML for the new page
+            const reportHTML = `
+                <!DOCTYPE html>
+                <html lang="ar" dir="rtl">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>تقرير جاهزية مبنى ثانوية دار التوحيد - ${formattedDate}</title>
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+                    <style>
+                        body { font-family: 'Cairo', sans-serif; }
+                        @media print {
+                            .no-print { display: none; }
+                            @page { size: A4; margin: 20mm; }
+                        }
+                    </style>
+                </head>
+                <body class="bg-gray-100 p-8">
+                    <div class="max-w-4xl mx-auto bg-white p-10 rounded-lg shadow-lg">
+                        <div class="space-y-6">
+                            <div class="text-center">
+                                <h2 class="text-2xl font-bold text-gray-800">تقرير جاهزية مبنى ثانوية دار التوحيد</h2>
+                                <p class="text-gray-500 mt-1">${formattedDate}</p>
+                            </div>
+                            
+                            <div class="border-t pt-6">
+                                <p class="text-lg font-semibold text-gray-800">المكرم مدير ثانوية دار التوحيد،،،</p>
+                                <p class="mt-4 text-gray-700 leading-relaxed">السلام عليكم ورحمة الله وبركاته، وبعد:</p>
+                                <p class="mt-4 text-gray-700 leading-relaxed">نحيطكم علماً بجاهزية المبنى المدرسي لهذا اليوم. تم التحقق من جاهزية البنود التالية:</p>
+                                ${checkedItemsHTML}
+                                ${maintenanceNotesHTML}
+                            </div>
+                            
+                            ${imagesHTML}
+
+                            <div class="border-t pt-6 mt-8 grid grid-cols-2 gap-8 text-center">
+                                <div>
+                                    <p class="font-bold text-gray-800">مُعد التقرير</p>
+                                    <p class="text-gray-600 mt-2">${userName}</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-800">مدير المدرسة</p>
+                                    <p class="text-gray-600 mt-2">فهد بن حسن القحطاني</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 flex justify-end space-x-4 space-x-reverse no-print">
+                                <button onclick="window.print()" class="bg-blue-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-600 transition">طباعة التقرير</button>
+                                <button onclick="window.close()" class="bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded-lg hover:bg-gray-400 transition">إغلاق</button>
+                            </div>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            // Open a new tab and write the report content
+            const reportWindow = window.open('', '_blank');
+            reportWindow.document.write(reportHTML);
+            reportWindow.document.close();
+        });
+
+    </script>
+</body>
+</html>
